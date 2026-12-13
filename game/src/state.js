@@ -42,7 +42,9 @@ export function buildMap(rnd) {
       if (f >= 2 && rnd() < 0.26) kind = 'elite';
       else if (f >= 1 && rnd() < 0.24) kind = 'rest';
       if (f === FLOORS - 2 && i === 0) kind = 'rest'; // a breather before the boss
-      row.push({ kind, x: count === 1 ? 0.5 : 0.18 + (i / (count - 1)) * 0.64 });
+      // Jittered x so the forest never grows in straight columns.
+      const base = count === 1 ? 0.5 : 0.18 + (i / (count - 1)) * 0.64;
+      row.push({ kind, x: Math.max(0.09, Math.min(0.91, base + (rnd() - 0.5) * 0.17)) });
     }
     rows.push(row);
   }
@@ -79,7 +81,7 @@ export function newRun(seed) {
   return {
     seed, rnd,
     screen: 'title',
-    hp: 72, maxHp: 72,
+    hp: 80, maxHp: 80,
     deck: starterDeck(),
     relics: [],
     map: buildMap(rnd),

@@ -11,7 +11,7 @@ let uidSeq = 1;
 
 export function startCombat(run, node) {
   const ids = encounterFor(node.floor + 1, node.kind, run.rnd);
-  const scale = 1 + node.floor * 0.06;
+  const scale = 1 + node.floor * 0.04;
   const enemies = ids.map((id) => {
     const def = ENEMIES[id];
     const hp = Math.round((def.hp[0] + run.rnd() * (def.hp[1] - def.hp[0])) * (def.boss ? 1 : scale));

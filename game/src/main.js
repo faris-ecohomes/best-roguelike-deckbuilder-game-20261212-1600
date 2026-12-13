@@ -91,7 +91,8 @@ function afterAction() {
     setTimeout(() => {
       if (c.result === 'dead') { run.won = false; run.screen = 'end'; draw(); return; }
       run.stats.fights++;
-      if (run.relics.includes('rainbarrel')) run.hp = Math.min(run.maxHp, run.hp + 4);
+      // Catch your breath between rooms; the Rain Barrel doubles it.
+      run.hp = Math.min(run.maxHp, run.hp + 4 + (run.relics.includes('rainbarrel') ? 4 : 0));
       if (c.node.kind === 'boss') { run.won = true; run.screen = 'end'; sfx.reward(); draw(); return; }
       const pool = rewardPool(c.node.kind === 'elite');
       const choices = [];
@@ -202,7 +203,7 @@ addEventListener('keydown', (e) => {
  * grow -> detonate story reads at a glance.
  */
 function stageShot(kind) {
-  run = newRun(20261213);
+  run = newRun(9001); // a seed whose floor-5 pack is witch + bat + imp
   run.hp = 54;
   run.deck = [
     'jab', 'jab', 'jab', 'guard', 'guard', 'seed', 'seed', 'thornwall',

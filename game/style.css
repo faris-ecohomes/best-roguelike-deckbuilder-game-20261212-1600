@@ -65,10 +65,10 @@ button { font-family: inherit; cursor: pointer; }
 .map-head p { color: var(--dim); font-size: 17px; margin-top: 2px; }
 #mapbox { position: relative; width: 980px; height: 560px; margin: 6px auto 0; }
 #mapbox svg.paths { position: absolute; inset: 0; width: 100%; height: 100%; }
-.node { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%;
+.node { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #3d2c5c, #1c1233 70%);
   border: 3px solid #6b5a8f; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; font-size: 30px; color: var(--ink); z-index: 2; }
+  justify-content: center; font-size: 25px; color: var(--ink); z-index: 2; }
 .node small { font-size: 11px; letter-spacing: 1px; color: var(--dim); }
 .node.done { opacity: .45; border-color: #4a3f66; }
 .node.here { border-color: var(--teal); box-shadow: 0 0 22px rgba(63,216,194,.7); }
@@ -82,7 +82,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- combat ---------- */
 #arena { position: absolute; inset: 0; }
-#hero { position: absolute; left: 86px; bottom: 238px; width: 190px; text-align: center; z-index: 3; }
+#hero { position: absolute; left: 86px; bottom: 256px; width: 190px; text-align: center; z-index: 3; }
 #hero .sprite { width: 170px; height: 210px; margin: 0 auto; filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)); }
 #hero .sprite svg { width: 100%; height: 100%; }
 .nameplate { display: inline-block; background: rgba(0,0,0,.6); border: 1px solid var(--line);
@@ -102,7 +102,7 @@ button { font-family: inherit; cursor: pointer; }
   background: linear-gradient(180deg, rgba(120,40,0,.85), rgba(60,16,0,.85)); }
 .chip.ember.hot { animation: pulse .7s infinite; border-color: #ffe9b0; color: #fff3d0; }
 
-#foes { position: absolute; right: 40px; bottom: 238px; display: flex; gap: 26px; align-items: flex-end; z-index: 3; }
+#foes { position: absolute; right: 40px; bottom: 256px; display: flex; gap: 26px; align-items: flex-end; z-index: 3; }
 .foe { width: 215px; text-align: center; position: relative; transition: transform .15s; }
 .foe .sprite { height: 215px; filter: drop-shadow(0 10px 14px rgba(0,0,0,.65)); }
 .foe .sprite svg { width: 100%; height: 100%; }
@@ -124,14 +124,14 @@ button { font-family: inherit; cursor: pointer; }
   filter: drop-shadow(0 0 10px rgba(255,140,40,.8)); }
 .sprout svg { width: 100%; height: 100%; }
 
-#log { position: absolute; left: 18px; top: 14px; width: 330px; z-index: 4;
+#log { position: absolute; left: 18px; top: 14px; width: 308px; z-index: 4;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
 #log h3 { font-size: 14px; letter-spacing: 2px; color: var(--teal); margin-bottom: 5px; }
 #log div { font-size: 15.5px; line-height: 1.35; color: var(--dim); }
 #log div b { color: var(--ember2); }
 #log div.boom { color: #ffd9ae; font-weight: bold; }
-#banner { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); z-index: 6;
-  font-size: 30px; letter-spacing: 2px; font-weight: bold; color: #ffe9b0; white-space: nowrap;
+#banner { position: absolute; top: 178px; left: 57%; transform: translateX(-50%); z-index: 6;
+  font-size: 27px; letter-spacing: 2px; font-weight: bold; color: #ffe9b0; white-space: nowrap;
   text-shadow: 0 2px 16px rgba(255,110,20,.9), 0 2px 3px #000; pointer-events: none; }
 
 /* hand + energy */
@@ -149,7 +149,7 @@ button { font-family: inherit; cursor: pointer; }
 .pile:hover { transform: translateY(-4px); }
 .pile .n { font-size: 36px; font-weight: bold; }
 .pile .t { font-size: 13px; letter-spacing: 1px; color: var(--dim); }
-#drawpile { left: 158px; } #discardpile { right: 196px; border-color: #8a7a5c; color: var(--dim); }
+#drawpile { left: 158px; } #discardpile { right: 248px; border-color: #8a7a5c; color: var(--dim); }
 #endturn { position: absolute; right: 34px; bottom: 76px; z-index: 12;
   background: linear-gradient(180deg, #4fe0c8, #14957f); color: #04241d; border: none;
   border-radius: 14px; padding: 18px 30px; font-size: 23px; font-weight: bold; letter-spacing: 1px;
@@ -157,7 +157,7 @@ button { font-family: inherit; cursor: pointer; }
 #endturn:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-2px); }
 #endturn:disabled { filter: grayscale(.8) brightness(.6); cursor: default; }
 #endturn small { display: block; font-size: 13px; font-weight: normal; }
-#hand { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+#hand { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
   display: flex; justify-content: center; z-index: 11; }
 
 .card { width: 168px; height: 232px; border-radius: 14px; position: relative; flex: none;

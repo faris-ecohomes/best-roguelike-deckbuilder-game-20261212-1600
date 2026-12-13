@@ -46,16 +46,16 @@ export const ENEMIES = {
     ],
   },
   golem: {
-    name: 'Ash Golem', hp: [78, 88], tier: 3, elite: true,
+    name: 'Ash Golem', hp: [70, 80], tier: 3, elite: true,
     moves: [
       { kind: 'attack', val: 16, w: 3 }, { kind: 'block', val: 18, w: 2 },
       { kind: 'buff', val: 3, w: 1 }, { kind: 'attack', val: 11, hits: 2, w: 2 },
     ],
   },
   boss: {
-    name: 'THE EMBERROOT', hp: [165, 165], tier: 4, boss: true,
+    name: 'THE EMBERROOT', hp: [148, 148], tier: 4, boss: true,
     moves: [
-      { kind: 'attack', val: 18, w: 3 }, { kind: 'attack', val: 11, hits: 3, w: 2 },
+      { kind: 'attack', val: 16, w: 3 }, { kind: 'attack', val: 10, hits: 3, w: 2 },
       { kind: 'buff', val: 3, w: 1 }, { kind: 'block', val: 24, w: 1 },
       { kind: 'debuff', val: 2, w: 1 },
     ],

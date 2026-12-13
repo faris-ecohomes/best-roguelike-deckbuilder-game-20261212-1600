@@ -80,10 +80,15 @@ export function renderMap(run, open, handlers) {
     for (const col of n.next) {
       const m = run.map.find((k) => k.floor === n.floor + 1 && k.col === col);
       const a = pos(n), b = pos(m);
-      const isOpen = open.includes(m) && (!run.at || (run.at.floor === n.floor && run.at.col === n.col)) && !run.at || open.includes(m);
+      // Only the road actually on offer glows: from where you stand (or the
+      // forest edge at run start) into each open room.
+      const fromHere = run.at
+        ? (run.at.floor === n.floor && run.at.col === n.col)
+        : n.floor === 0;
+      const lit = fromHere && open.includes(m);
       paths += `<path d="M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${(a.y + b.y) / 2} ${b.x} ${b.y}"
-        stroke="${isOpen && open.includes(m) ? '#ffc24d' : 'rgba(200,180,255,.35)'}"
-        stroke-width="${open.includes(m) ? 4 : 2.5}" stroke-dasharray="7 6" fill="none"/>`;
+        stroke="${lit ? '#ffc24d' : 'rgba(200,180,255,.32)'}"
+        stroke-width="${lit ? 4.5 : 2.5}" stroke-dasharray="7 6" fill="none"/>`;
     }
   }
   const nodes = run.map.map((n) => {
